@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ترجمه‌ی زنده‌ی آهنگ</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1d1230;--ink:#f3ecff;--dim:#8d7fa8;--hi:#ffc53d}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Vazirmatn,sans-serif;padding:0 20px}
+header{position:sticky;top:0;background:var(--bg);padding:16px 0;border-bottom:1px solid #3a2a57}
+h1{font-size:1rem} #status{color:var(--dim);font-size:.85rem}
+button{font:inherit;font-weight:700;background:var(--hi);color:var(--bg);border:0;border-radius:99px;padding:14px 28px;margin-top:40px}
+#lines{padding:30vh 0 50vh}
+.line{margin-bottom:28px;color:var(--dim);transition:color .2s}
+.line .fa{font-size:1.45rem;font-weight:700;line-height:1.8}
+.line .en{font-size:.9rem;direction:ltr;text-align:right;unicode-bidi:plaintext}
+.line.on{color:var(--ink)} .line.on .fa{color:var(--hi)}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<header><h1 id="title">ترجمه‌ی زنده‌ی آهنگ</h1><div id="status"></div></header>
+<button id="login">ورود با اسپاتیفای</button>
+<main id="lines"></main>
+<script>
+const CLIENT_ID = '5446c233878e43b380dd927db099f98d';
+const REDIRECT = 'https://parhamnajmi2016-cmyk.github.io/farsi-lyrics/';
+const $ = id => document.getElementById(id);
+const say = t => $('status').textContent = t;
+let trackId = null, lines = [], base = 0, stamp = 0, playing = false, current = -1;
+const cache = new Map();
+
+const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,'');
+
+async function login(){
+  const verifier = b64(crypto.getRandomValues(new Uint8Array(64)));
+  localStorage.setItem('verifier', verifier);
+  const challenge = b64(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier)));
+  location.href = 'https://accounts.spotify.com/authorize?' + new URLSearchParams({
+    client_id: CLIENT_ID, response_type: 'code', redirect_uri: REDIRECT,
+    scope: 'user-read-currently-playing', code_challenge_method: 'S256', code_challenge: challenge});
+}
+
+async function getToken(params){
+  const r = await fetch('https://accounts.spotify.com/api/token', {method:'POST',
+    body: new URLSearchParams({client_id: CLIENT_ID, ...params})});
+  if(!r.ok) throw new Error('login');
+  const d = await r.json();
+  localStorage.setItem('access', d.access_token);
+  localStorage.setItem('expires', Date.now() + (d.expires_in - 60) * 1000);
+  if(d.refresh_token) localStorage.setItem('refresh', d.refresh_token);
+}
+
+function logout(msg){
+  ['access','refresh','expires'].forEach(k => localStorage.removeItem(k));
+  $('login').hidden = false; say(msg);
+}
+
+async function poll(){
+  let wait = 4000;
+  try{
+    if(Date.now() > +localStorage.getItem('expires'))
+      await getToken({grant_type:'refresh_token', refresh_token: localStorage.getItem('refresh')});
+    const r = await fetch('https://api.spotify.com/v1/me/player/currently-playing',
+      {headers:{Authorization:'Bearer ' + localStorage.getItem('access')}});
+    if(r.status === 204){ playing = false; say('یک آهنگ توی اسپاتیفای پخش کن'); }
+    else if(r.status === 429) wait = 30000;
+    else if(!r.ok) say('خطای اسپاتیفای: ' + r.status);
+    else{
+      const d = await r.json();
+      if(d.item && d.item.type === 'track'){
+        base = d.progress_ms / 1000; stamp = performance.now(); playing = d.is_playing;
+        if(d.item.id !== trackId) load(d.item);
+      }
+    }
+  }catch(e){
+    if(e.message === 'login') return logout('دوباره وارد شو');
+    say('اتصال برقرار نشد؛ اینترنت یا فیلترشکن رو چک کن');
+  }
+  setTimeout(poll, wait);
+}
+
+async function findLyrics(t){
+  const q = new URLSearchParams({track_name: t.name, artist_name: t.artists[0].name});
+  const dur = t.duration_ms / 1000;
+  const r = await fetch('https://lrclib.net/api/search?' + q);
+  if(!r.ok) throw new Error('lyrics');
+  const best = (await r.json())
+    .filter(x => x.syncedLyrics && Math.abs(x.duration - dur) < 4)
+    .sort((a,b) => Math.abs(a.duration - dur) - Math.abs(b.duration - dur))[0];
+  return best ? best.syncedLyrics : null;
+}
+
+async function translate(text){
+  if(cache.has(text)) return cache.get(text);
+  const r = await fetch('https://translate.googleapis.com/translate_a/single?' +
+    new URLSearchParams({client:'gtx', sl:'auto', tl:'fa', dt:'t', q:text}));
+  if(!r.ok) throw new Error('translate');
+  const out = (await r.json())[0].map(s => s[0]).join('');
+  cache.set(text, out);
+  return out;
+}
+
+async function load(track){
+  const id = trackId = track.id;
+  lines = []; current = -1; $('lines').replaceChildren(); window.scrollTo(0,0);
+  $('title').textContent = track.name + ' — ' + track.artists[0].name;
+  say('دنبال متن آهنگ…');
+  try{
+    const lrc = await findLyrics(track);
+    if(id !== trackId) return;
+    if(!lrc) return say('متن زمان‌بندی‌شده‌ی این آهنگ پیدا نشد');
+    for(const row of lrc.split('\n')){
+      const m = row.match(/^\[(\d+):(\d+(?:\.\d+)?)\](.*)/);
+      if(!m || !m[3].trim()) continue;
+      const el = document.createElement('div'), fa = document.createElement('p'), en = document.createElement('p');
+      el.className = 'line'; fa.className = 'fa'; en.className = 'en';
+      fa.textContent = '…'; en.textContent = m[3].trim();
+      el.append(fa, en); $('lines').append(el);
+      lines.push({time: +m[1] * 60 + +m[2], text: m[3].trim(), el, fa});
+    }
+    say('در حال ترجمه…');
+    const queue = [...lines]; let failed = 0;
+    await Promise.all(Array.from({length:5}, async () => {
+      while(queue.length && id === trackId){
+        const l = queue.shift();
+        try{ l.fa.textContent = await translate(l.text); }
+        catch{ l.fa.textContent = ''; failed++; }
+      }
+    }));
+    if(id === trackId) say(failed ? 'بعضی خط‌ها ترجمه نشدن' : '');
+  }catch{
+    if(id === trackId){ say('دریافت متن ناموفق بود؛ دوباره تلاش می‌کنم'); trackId = null; }
+  }
+}
+
+setInterval(() => {
+  if(!lines.length) return;
+  const now = base + (playing ? (performance.now() - stamp) / 1000 : 0);
+  let i = -1;
+  while(i + 1 < lines.length && lines[i+1].time <= now) i++;
+  if(i === current) return;
+  if(current >= 0) lines[current].el.classList.remove('on');
+  current = i;
+  if(i >= 0){ lines[i].el.classList.add('on'); lines[i].el.scrollIntoView({block:'center', behavior:'smooth'}); }
+}, 250);
+
+(async () => {
+  $('login').onclick = login;
+  const code = new URLSearchParams(location.search).get('code');
+  if(code){
+    history.replaceState(null, '', location.pathname);
+    try{ await getToken({grant_type:'authorization_code', code, redirect_uri: REDIRECT,
+      code_verifier: localStorage.getItem('verifier')}); }
+    catch{ say('ورود ناموفق بود؛ دوباره امتحان کن'); }
+  }
+  if(localStorage.getItem('refresh')){ $('login').hidden = true; poll(); }
+})();
+</script>
+</body>
+</html>
