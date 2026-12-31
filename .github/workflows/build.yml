@@ -1,0 +1,334 @@
+name: Build APK
+on:
+  push:
+    paths: ['.github/workflows/build.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Write source files
+        run: |
+          mkdir -p app/src/main/java/ir/farsi/lyrics
+          cat > settings.gradle <<'EOF'
+          pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+          dependencyResolutionManagement { repositories { google(); mavenCentral() } }
+          rootProject.name = "FarsiLyrics"
+          include ':app'
+          EOF
+          cat > app/build.gradle <<'EOF'
+          plugins { id 'com.android.application' version '8.7.3' }
+          android {
+              namespace 'ir.farsi.lyrics'
+              compileSdk 35
+              defaultConfig { applicationId 'ir.farsi.lyrics'; minSdk 26; targetSdk 34; versionCode 1; versionName '1.0' }
+              compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17; encoding 'UTF-8' }
+          }
+          EOF
+          cat > app/src/main/AndroidManifest.xml <<'EOF'
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+            <uses-permission android:name="android.permission.INTERNET"/>
+            <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
+            <application android:label="زیرنویس فارسی" android:theme="@android:style/Theme.Material.NoActionBar">
+              <activity android:name=".MainActivity" android:exported="true">
+                <intent-filter>
+                  <action android:name="android.intent.action.MAIN"/>
+                  <category android:name="android.intent.category.LAUNCHER"/>
+                </intent-filter>
+              </activity>
+              <service android:name=".LyricService" android:exported="true"
+                  android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+                <intent-filter><action android:name="android.service.notification.NotificationListenerService"/></intent-filter>
+              </service>
+            </application>
+          </manifest>
+          EOF
+          cat > app/src/main/java/ir/farsi/lyrics/MainActivity.java <<'EOF'
+          package ir.farsi.lyrics;
+
+          import android.app.Activity;
+          import android.content.Intent;
+          import android.net.Uri;
+          import android.os.Bundle;
+          import android.provider.Settings;
+          import android.view.Gravity;
+          import android.widget.Button;
+          import android.widget.LinearLayout;
+
+          public class MainActivity extends Activity {
+              @Override protected void onCreate(Bundle state) {
+                  super.onCreate(state);
+                  LinearLayout box = new LinearLayout(this);
+                  box.setOrientation(LinearLayout.VERTICAL);
+                  box.setGravity(Gravity.CENTER);
+                  box.setPadding(48, 48, 48, 48);
+                  add(box, "۱. اجازه‌ی نمایش روی برنامه‌ها", () -> startActivity(new Intent(
+                          Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:" + getPackageName()))));
+                  add(box, "۲. دسترسی به اعلان‌ها", () -> startActivity(
+                          new Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)));
+                  add(box, "روشن / خاموش کردن دکمه‌ی شناور", () -> {
+                      boolean on = !getSharedPreferences("s", 0).getBoolean("on", true);
+                      getSharedPreferences("s", 0).edit().putBoolean("on", on).apply();
+                      android.widget.Toast.makeText(this, on ? "روشن شد" : "خاموش شد", android.widget.Toast.LENGTH_SHORT).show();
+                  });
+                  setContentView(box);
+              }
+
+              private void add(LinearLayout box, String label, Runnable action) {
+                  Button b = new Button(this);
+                  b.setText(label);
+                  b.setOnClickListener(v -> action.run());
+                  box.addView(b);
+              }
+          }
+          EOF
+          cat > app/src/main/java/ir/farsi/lyrics/LyricService.java <<'EOF'
+          package ir.farsi.lyrics;
+
+          import android.content.ComponentName;
+          import android.graphics.PixelFormat;
+          import android.graphics.drawable.GradientDrawable;
+          import android.media.MediaMetadata;
+          import android.media.session.MediaController;
+          import android.media.session.MediaSessionManager;
+          import android.media.session.PlaybackState;
+          import android.os.Handler;
+          import android.os.Looper;
+          import android.os.SystemClock;
+          import android.provider.Settings;
+          import android.service.notification.NotificationListenerService;
+          import android.view.Gravity;
+          import android.view.MotionEvent;
+          import android.view.View;
+          import android.view.WindowManager;
+          import android.widget.TextView;
+          import java.io.ByteArrayOutputStream;
+          import java.io.InputStream;
+          import java.net.HttpURLConnection;
+          import java.net.URL;
+          import java.net.URLEncoder;
+          import java.util.ArrayList;
+          import java.util.List;
+          import java.util.concurrent.ExecutorService;
+          import java.util.concurrent.Executors;
+          import java.util.regex.Matcher;
+          import java.util.regex.Pattern;
+          import org.json.JSONArray;
+          import org.json.JSONObject;
+
+          public class LyricService extends NotificationListenerService {
+              static class Line {
+                  final long time; final String text; volatile String fa;
+                  Line(long time, String text) { this.time = time; this.text = text; }
+              }
+
+              private final Handler ui = new Handler(Looper.getMainLooper());
+              private final ExecutorService net = Executors.newFixedThreadPool(3);
+              private WindowManager wm;
+              private TextView button, box;
+              private boolean open;
+              private volatile String song = "";
+              private volatile List<Line> lines = new ArrayList<>();
+              private volatile String note = "";
+
+              private final Runnable tick = new Runnable() {
+                  @Override public void run() {
+                      try { update(); } catch (Exception ignored) { }
+                      ui.postDelayed(this, 300);
+                  }
+              };
+
+              @Override public void onListenerConnected() {
+                  wm = (WindowManager) getSystemService(WINDOW_SERVICE);
+                  ui.removeCallbacks(tick);
+                  ui.post(tick);
+              }
+
+              @Override public void onListenerDisconnected() { ui.removeCallbacks(tick); hide(); }
+
+              @Override public void onDestroy() { ui.removeCallbacks(tick); hide(); net.shutdownNow(); super.onDestroy(); }
+
+              private MediaController spotify() {
+                  MediaSessionManager m = (MediaSessionManager) getSystemService(MEDIA_SESSION_SERVICE);
+                  for (MediaController c : m.getActiveSessions(new ComponentName(this, LyricService.class)))
+                      if ("com.spotify.music".equals(c.getPackageName())) return c;
+                  return null;
+              }
+
+              private void update() {
+                  MediaController c = spotify();
+                  boolean on = getSharedPreferences("s", 0).getBoolean("on", true);
+                  if (c == null || !on || !Settings.canDrawOverlays(this)) { hide(); return; }
+                  if (button == null) show();
+                  MediaMetadata d = c.getMetadata();
+                  PlaybackState p = c.getPlaybackState();
+                  if (d == null || p == null) return;
+                  String title = d.getString(MediaMetadata.METADATA_KEY_TITLE);
+                  String artist = d.getString(MediaMetadata.METADATA_KEY_ARTIST);
+                  long duration = d.getLong(MediaMetadata.METADATA_KEY_DURATION);
+                  if (title == null || artist == null) return;
+                  String id = title + "|" + artist;
+                  if (!open) return;
+                  if (!id.equals(song)) load(id, title, artist, duration);
+
+                  long now = p.getPosition();
+                  if (p.getState() == PlaybackState.STATE_PLAYING)
+                      now += (long) ((SystemClock.elapsedRealtime() - p.getLastPositionUpdateTime()) * p.getPlaybackSpeed());
+                  Line current = null;
+                  for (Line l : lines) { if (l.time <= now) current = l; else break; }
+                  String text = note;
+                  if (current != null) text = (current.fa == null ? "…" : current.fa) + "\n" + current.text;
+                  else if (text.isEmpty()) text = "♪";
+                  if (!text.contentEquals(box.getText())) box.setText(text);
+              }
+
+              private void load(String id, String title, String artist, long duration) {
+                  song = id;
+                  List<Line> fresh = new ArrayList<>();
+                  lines = fresh;
+                  note = "دنبال متن آهنگ…";
+                  net.execute(() -> {
+                      try {
+                          JSONArray found = new JSONArray(get("https://lrclib.net/api/search?track_name="
+                                  + enc(title) + "&artist_name=" + enc(artist)));
+                          String lrc = null;
+                          double best = 4;
+                          for (int i = 0; i < found.length(); i++) {
+                              JSONObject o = found.getJSONObject(i);
+                              double diff = duration > 0 ? Math.abs(o.optDouble("duration") - duration / 1000.0) : 0;
+                              if (!o.isNull("syncedLyrics") && diff < best) { best = diff; lrc = o.getString("syncedLyrics"); }
+                          }
+                          if (!id.equals(song)) return;
+                          if (lrc == null) { note = "متن این آهنگ پیدا نشد"; return; }
+                          Pattern row = Pattern.compile("^\\[(\\d+):(\\d+(?:\\.\\d+)?)\\](.*)$");
+                          List<Line> parsed = new ArrayList<>();
+                          for (String s : lrc.split("\n")) {
+                              Matcher m = row.matcher(s.trim());
+                              if (m.matches() && !m.group(3).trim().isEmpty())
+                                  parsed.add(new Line((long) ((Integer.parseInt(m.group(1)) * 60
+                                          + Double.parseDouble(m.group(2))) * 1000), m.group(3).trim()));
+                          }
+                          if (!id.equals(song)) return;
+                          note = "";
+                          lines = parsed;
+                          for (Line l : parsed) {
+                              net.execute(() -> {
+                                  if (!id.equals(song)) return;
+                                  try { l.fa = translate(l.text); } catch (Exception e) { l.fa = "(ترجمه نشد)"; }
+                              });
+                          }
+                      } catch (Exception e) {
+                          if (id.equals(song)) { note = "اتصال برقرار نشد؛ فیلترشکن رو چک کن و کادر رو ببند و باز کن"; }
+                      }
+                  });
+              }
+
+              private String translate(String text) throws Exception {
+                  JSONArray parts = new JSONArray(get(
+                          "https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=fa&dt=t&q=" + enc(text)))
+                          .getJSONArray(0);
+                  StringBuilder out = new StringBuilder();
+                  for (int i = 0; i < parts.length(); i++) out.append(parts.getJSONArray(i).getString(0));
+                  return out.toString();
+              }
+
+              private static String enc(String s) throws Exception { return URLEncoder.encode(s, "UTF-8"); }
+
+              private static String get(String url) throws Exception {
+                  HttpURLConnection h = (HttpURLConnection) new URL(url).openConnection();
+                  h.setConnectTimeout(10000);
+                  h.setReadTimeout(15000);
+                  h.setRequestProperty("User-Agent", "FarsiLyrics/1.0");
+                  try (InputStream in = h.getInputStream()) {
+                      ByteArrayOutputStream out = new ByteArrayOutputStream();
+                      byte[] buf = new byte[4096];
+                      for (int n; (n = in.read(buf)) > 0; ) out.write(buf, 0, n);
+                      return out.toString("UTF-8");
+                  } finally { h.disconnect(); }
+              }
+
+              private int dp(int v) { return (int) (v * getResources().getDisplayMetrics().density); }
+
+              private TextView view(int color, float size) {
+                  TextView t = new TextView(this);
+                  GradientDrawable bg = new GradientDrawable();
+                  bg.setColor(color);
+                  bg.setCornerRadius(dp(24));
+                  t.setBackground(bg);
+                  t.setTextColor(0xFFF3ECFF);
+                  t.setTextSize(size);
+                  t.setGravity(Gravity.CENTER);
+                  return t;
+              }
+
+              private WindowManager.LayoutParams params(int w, int h, int gravity, int y) {
+                  WindowManager.LayoutParams p = new WindowManager.LayoutParams(w, h,
+                          WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
+                          WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE, PixelFormat.TRANSLUCENT);
+                  p.gravity = gravity;
+                  p.y = y;
+                  return p;
+              }
+
+              private void show() {
+                  button = view(0xFF534AB7, 16);
+                  button.setText("فا");
+                  box = view(0xEE26215C, 17);
+                  box.setPadding(dp(14), dp(10), dp(14), dp(10));
+                  box.setText("♪");
+                  box.setVisibility(open ? View.VISIBLE : View.GONE);
+                  WindowManager.LayoutParams bp = params(dp(48), dp(48), Gravity.BOTTOM | Gravity.END, dp(180));
+                  WindowManager.LayoutParams tp = params(WindowManager.LayoutParams.MATCH_PARENT,
+                          WindowManager.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM, dp(80));
+                  drag(button, bp, () -> {
+                      open = !open;
+                      song = "";
+                      box.setVisibility(open ? View.VISIBLE : View.GONE);
+                  });
+                  drag(box, tp, () -> { });
+                  wm.addView(box, tp);
+                  wm.addView(button, bp);
+              }
+
+              private void drag(View v, WindowManager.LayoutParams p, Runnable click) {
+                  v.setOnTouchListener(new View.OnTouchListener() {
+                      float start; int y; boolean moved;
+                      @Override public boolean onTouch(View view, MotionEvent e) {
+                          if (e.getAction() == MotionEvent.ACTION_DOWN) { start = e.getRawY(); y = p.y; moved = false; }
+                          else if (e.getAction() == MotionEvent.ACTION_MOVE) {
+                              float delta = start - e.getRawY();
+                              if (Math.abs(delta) > dp(8)) moved = true;
+                              if (moved) { p.y = Math.max(0, y + (int) delta); wm.updateViewLayout(view, p); }
+                          } else if (e.getAction() == MotionEvent.ACTION_UP && !moved) click.run();
+                          return true;
+                      }
+                  });
+              }
+
+              private void hide() {
+                  if (button == null) return;
+                  wm.removeView(button);
+                  wm.removeView(box);
+                  button = null;
+                  box = null;
+              }
+          }
+          EOF
+      - name: Build
+        run: gradle :app:assembleDebug
+      - name: Publish APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk farsi-lyrics.apk
+          gh release create "v${{ github.run_number }}" farsi-lyrics.apk --title "Farsi Lyrics ${{ github.run_number }}" --notes "APK"
