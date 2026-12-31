@@ -20,6 +20,7 @@ jobs:
       - name: Write source files
         run: |
           mkdir -p app/src/main/java/ir/farsi/lyrics
+          echo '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' | base64 -d > key.p12
           cat > settings.gradle <<'EOF'
           pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
           dependencyResolutionManagement { repositories { google(); mavenCentral() } }
@@ -31,7 +32,8 @@ jobs:
           android {
               namespace 'ir.farsi.lyrics'
               compileSdk 35
-              defaultConfig { applicationId 'ir.farsi.lyrics'; minSdk 26; targetSdk 34; versionCode 1; versionName '1.0' }
+              defaultConfig { applicationId 'ir.farsi.lyrics'; minSdk 26; targetSdk 34; versionCode 2; versionName '2.0' }
+              signingConfigs { debug { storeFile rootProject.file('key.p12'); storeType 'pkcs12'; storePassword 'farsilyrics'; keyAlias 'farsi'; keyPassword 'farsilyrics' } }
               compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17; encoding 'UTF-8' }
           }
           EOF
@@ -81,7 +83,28 @@ jobs:
                       getSharedPreferences("s", 0).edit().putBoolean("on", on).apply();
                       android.widget.Toast.makeText(this, on ? "روشن شد" : "خاموش شد", android.widget.Toast.LENGTH_SHORT).show();
                   });
-                  setContentView(box);
+                  android.widget.EditText url = field(box, "آدرس سرویس", "url", "https://api.avalai.ir/v1");
+                  android.widget.EditText model = field(box, "اسم مدل", "model", "gpt-4o-mini");
+                  android.widget.EditText key = field(box, "کلید API", "key", "");
+                  key.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD);
+                  add(box, "ذخیره‌ی مترجم هوشمند", () -> {
+                      getSharedPreferences("s", 0).edit().putString("url", url.getText().toString().trim())
+                              .putString("model", model.getText().toString().trim())
+                              .putString("key", key.getText().toString().trim()).apply();
+                      android.widget.Toast.makeText(this, "ذخیره شد", android.widget.Toast.LENGTH_SHORT).show();
+                  });
+                  android.widget.ScrollView scroll = new android.widget.ScrollView(this);
+                  scroll.addView(box);
+                  setContentView(scroll);
+              }
+
+              private android.widget.EditText field(LinearLayout box, String hint, String pref, String def) {
+                  android.widget.EditText e = new android.widget.EditText(this);
+                  e.setHint(hint);
+                  e.setSingleLine();
+                  e.setText(getSharedPreferences("s", 0).getString(pref, def));
+                  box.addView(e, new LinearLayout.LayoutParams(-1, -2));
+                  return e;
               }
 
               private void add(LinearLayout box, String label, Runnable action) {
@@ -128,7 +151,7 @@ jobs:
 
           public class LyricService extends NotificationListenerService {
               static class Line {
-                  final long time; final String text; volatile String fa;
+                  final long time; final String text; volatile String fa, ai;
                   Line(long time, String text) { this.time = time; this.text = text; }
               }
 
@@ -140,6 +163,7 @@ jobs:
               private volatile String song = "";
               private volatile List<Line> lines = new ArrayList<>();
               private volatile String note = "";
+              private volatile String aiError = "";
 
               private final Runnable tick = new Runnable() {
                   @Override public void run() {
@@ -187,13 +211,15 @@ jobs:
                   Line current = null;
                   for (Line l : lines) { if (l.time <= now) current = l; else break; }
                   String text = note;
-                  if (current != null) text = (current.fa == null ? "…" : current.fa) + "\n" + current.text;
+                  if (current != null) text = (current.ai != null ? current.ai : current.fa == null ? "…" : current.fa) + "\n" + current.text
+                          + (current.ai == null && !aiError.isEmpty() ? "\n" + aiError : "");
                   else if (text.isEmpty()) text = "♪";
                   if (!text.contentEquals(box.getText())) box.setText(text);
               }
 
               private void load(String id, String title, String artist, long duration) {
                   song = id;
+                  aiError = "";
                   List<Line> fresh = new ArrayList<>();
                   lines = fresh;
                   note = "دنبال متن آهنگ…";
@@ -221,6 +247,7 @@ jobs:
                           if (!id.equals(song)) return;
                           note = "";
                           lines = parsed;
+                          net.execute(() -> smart(id, title, artist, parsed));
                           for (Line l : parsed) {
                               net.execute(() -> {
                                   if (!id.equals(song)) return;
@@ -231,6 +258,51 @@ jobs:
                           if (id.equals(song)) { note = "اتصال برقرار نشد؛ فیلترشکن رو چک کن و کادر رو ببند و باز کن"; }
                       }
                   });
+              }
+
+              private void smart(String id, String title, String artist, List<Line> all) {
+                  android.content.SharedPreferences s = getSharedPreferences("s", 0);
+                  String key = s.getString("key", "");
+                  if (key.isEmpty() || !id.equals(song)) return;
+                  try {
+                      StringBuilder user = new StringBuilder("Song: " + title + " by " + artist + "\n");
+                      for (int i = 0; i < all.size(); i++) user.append(i + 1).append('|').append(all.get(i).text).append('\n');
+                      String system = "You translate song lyrics into colloquial Tehrani street Persian (محاوره‌ای و خیابونی), never formal or bookish. "
+                              + "Read the whole song first. Translate slang and idioms by meaning, keep the attitude and flow. "
+                              + "Do not censor or soften swearing or explicit language; match its strength. "
+                              + "Reply with exactly one line per input line, as number|translation, and nothing else.";
+                      JSONObject body = new JSONObject().put("model", s.getString("model", "gpt-4o-mini"))
+                              .put("messages", new JSONArray()
+                                      .put(new JSONObject().put("role", "system").put("content", system))
+                                      .put(new JSONObject().put("role", "user").put("content", user.toString())));
+                      String base = s.getString("url", "https://api.avalai.ir/v1").replaceAll("/+$", "");
+                      HttpURLConnection h = (HttpURLConnection) new URL(base + "/chat/completions").openConnection();
+                      h.setConnectTimeout(15000);
+                      h.setReadTimeout(90000);
+                      h.setDoOutput(true);
+                      h.setRequestProperty("Authorization", "Bearer " + key);
+                      h.setRequestProperty("Content-Type", "application/json");
+                      h.getOutputStream().write(body.toString().getBytes("UTF-8"));
+                      int code = h.getResponseCode();
+                      if (code != 200) { if (id.equals(song)) aiError = "(خطای مترجم هوشمند: " + code + ")"; return; }
+                      String out;
+                      try (InputStream in = h.getInputStream()) {
+                          ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+                          byte[] buf = new byte[4096];
+                          for (int n; (n = in.read(buf)) > 0; ) bytes.write(buf, 0, n);
+                          out = new JSONObject(bytes.toString("UTF-8")).getJSONArray("choices")
+                                  .getJSONObject(0).getJSONObject("message").getString("content");
+                      }
+                      Pattern row = Pattern.compile("^\\s*(\\d+)\\s*\\|(.*)$");
+                      for (String line : out.split("\n")) {
+                          Matcher m = row.matcher(line);
+                          if (!m.matches()) continue;
+                          int i = Integer.parseInt(m.group(1)) - 1;
+                          if (i >= 0 && i < all.size()) all.get(i).ai = m.group(2).trim();
+                      }
+                  } catch (Exception e) {
+                      if (id.equals(song)) aiError = "(مترجم هوشمند وصل نشد)";
+                  }
               }
 
               private String translate(String text) throws Exception {
