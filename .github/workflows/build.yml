@@ -20,7 +20,7 @@ jobs:
       - name: Write source files
         run: |
           mkdir -p app/src/main/java/ir/farsi/lyrics
-          echo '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' | base64 -d > key.p12
+          echo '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' | base64 -d > key.p12
           cat > settings.gradle <<'EOF'
           pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
           dependencyResolutionManagement { repositories { google(); mavenCentral() } }
@@ -32,7 +32,7 @@ jobs:
           android {
               namespace 'ir.farsi.lyrics'
               compileSdk 35
-              defaultConfig { applicationId 'ir.farsi.lyrics'; minSdk 26; targetSdk 34; versionCode 2; versionName '2.0' }
+              defaultConfig { applicationId 'ir.farsi.lyrics'; minSdk 26; targetSdk 34; versionCode 4; versionName '4.0' }
               signingConfigs { debug { storeFile rootProject.file('key.p12'); storeType 'pkcs12'; storePassword 'farsilyrics'; keyAlias 'farsi'; keyPassword 'farsilyrics' } }
               compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17; encoding 'UTF-8' }
           }
@@ -65,7 +65,17 @@ jobs:
           import android.provider.Settings;
           import android.view.Gravity;
           import android.widget.Button;
+          import android.widget.EditText;
           import android.widget.LinearLayout;
+          import android.widget.ScrollView;
+          import android.widget.TextView;
+          import android.widget.Toast;
+          import java.io.ByteArrayOutputStream;
+          import java.io.InputStream;
+          import java.net.HttpURLConnection;
+          import java.net.URL;
+          import org.json.JSONArray;
+          import org.json.JSONObject;
 
           public class MainActivity extends Activity {
               @Override protected void onCreate(Bundle state) {
@@ -74,6 +84,7 @@ jobs:
                   box.setOrientation(LinearLayout.VERTICAL);
                   box.setGravity(Gravity.CENTER);
                   box.setPadding(48, 48, 48, 48);
+
                   add(box, "۱. اجازه‌ی نمایش روی برنامه‌ها", () -> startActivity(new Intent(
                           Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:" + getPackageName()))));
                   add(box, "۲. دسترسی به اعلان‌ها", () -> startActivity(
@@ -81,25 +92,86 @@ jobs:
                   add(box, "روشن / خاموش کردن دکمه‌ی شناور", () -> {
                       boolean on = !getSharedPreferences("s", 0).getBoolean("on", true);
                       getSharedPreferences("s", 0).edit().putBoolean("on", on).apply();
-                      android.widget.Toast.makeText(this, on ? "روشن شد" : "خاموش شد", android.widget.Toast.LENGTH_SHORT).show();
+                      Toast.makeText(this, on ? "روشن شد" : "خاموش شد", Toast.LENGTH_SHORT).show();
                   });
-                  android.widget.EditText url = field(box, "آدرس سرویس", "url", "https://api.avalai.ir/v1");
-                  android.widget.EditText model = field(box, "اسم مدل", "model", "gpt-4o-mini");
-                  android.widget.EditText key = field(box, "کلید API", "key", "");
+
+                  EditText url = field(box, "آدرس سرویس", "url", "https://api.avalai.ir/v1");
+                  EditText model = field(box, "اسم مدل", "model", "gpt-4o-mini");
+                  EditText key = field(box, "کلید API", "key", "");
                   key.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD);
-                  add(box, "ذخیره‌ی مترجم هوشمند", () -> {
-                      getSharedPreferences("s", 0).edit().putString("url", url.getText().toString().trim())
+
+                  TextView status = new TextView(this);
+                  status.setPadding(0, 24, 0, 24);
+                  status.setTextDirection(android.view.View.TEXT_DIRECTION_ANY_RTL);
+
+                  add(box, "ذخیره‌ی تنظیمات مترجم", () -> {
+                      getSharedPreferences("s", 0).edit()
+                              .putString("url", url.getText().toString().trim())
                               .putString("model", model.getText().toString().trim())
-                              .putString("key", key.getText().toString().trim()).apply();
-                      android.widget.Toast.makeText(this, "ذخیره شد", android.widget.Toast.LENGTH_SHORT).show();
+                              .putString("key", key.getText().toString().trim())
+                              .apply();
+                      Toast.makeText(this, "ذخیره شد", Toast.LENGTH_SHORT).show();
                   });
-                  android.widget.ScrollView scroll = new android.widget.ScrollView(this);
+
+                  add(box, "تست اتصال و ترجمه", () -> {
+                      String u = url.getText().toString().trim().replaceAll("/+$", "");
+                      String m = model.getText().toString().trim();
+                      String k = key.getText().toString().trim();
+                      if (k.isEmpty()) {
+                          status.setText("کلید API خالیه.");
+                          return;
+                      }
+                      status.setText("در حال تست…");
+                      new Thread(() -> {
+                          HttpURLConnection h = null;
+                          try {
+                              JSONObject body = new JSONObject()
+                                      .put("model", m)
+                                      .put("temperature", 0.6)
+                                      .put("messages", new JSONArray()
+                                              .put(new JSONObject().put("role", "system").put("content",
+                                                      "Translate to natural colloquial Tehrani Persian. Reply only with the translation."))
+                                              .put(new JSONObject().put("role", "user").put("content",
+                                                      "I don't give a fuck what they say.")));
+                              h = (HttpURLConnection) new URL(u + "/chat/completions").openConnection();
+                              h.setConnectTimeout(15000);
+                              h.setReadTimeout(25000);
+                              h.setDoOutput(true);
+                              h.setRequestProperty("Authorization", "Bearer " + k);
+                              h.setRequestProperty("Content-Type", "application/json");
+                              h.getOutputStream().write(body.toString().getBytes("UTF-8"));
+                              int code = h.getResponseCode();
+                              if (code != 200) {
+                                  runOnUiThread(() -> status.setText("خطای HTTP: " + code));
+                                  return;
+                              }
+                              String out;
+                              try (InputStream in = h.getInputStream()) {
+                                  ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+                                  byte[] buf = new byte[4096];
+                                  for (int n; (n = in.read(buf)) > 0; ) bytes.write(buf, 0, n);
+                                  out = new JSONObject(bytes.toString("UTF-8"))
+                                          .getJSONArray("choices").getJSONObject(0)
+                                          .getJSONObject("message").getString("content").trim();
+                              }
+                              runOnUiThread(() -> status.setText("موفق بود:\n\u200F" + out));
+                          } catch (Exception e) {
+                              String msg = e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage();
+                              runOnUiThread(() -> status.setText("اتصال برقرار نشد: " + msg));
+                          } finally {
+                              if (h != null) h.disconnect();
+                          }
+                      }).start();
+                  });
+
+                  box.addView(status, new LinearLayout.LayoutParams(-1, -2));
+                  ScrollView scroll = new ScrollView(this);
                   scroll.addView(box);
                   setContentView(scroll);
               }
 
-              private android.widget.EditText field(LinearLayout box, String hint, String pref, String def) {
-                  android.widget.EditText e = new android.widget.EditText(this);
+              private EditText field(LinearLayout box, String hint, String pref, String def) {
+                  EditText e = new EditText(this);
                   e.setHint(hint);
                   e.setSingleLine();
                   e.setText(getSharedPreferences("s", 0).getString(pref, def));
@@ -119,6 +191,7 @@ jobs:
           package ir.farsi.lyrics;
 
           import android.content.ComponentName;
+          import android.content.SharedPreferences;
           import android.graphics.PixelFormat;
           import android.graphics.drawable.GradientDrawable;
           import android.media.MediaMetadata;
@@ -134,6 +207,7 @@ jobs:
           import android.view.MotionEvent;
           import android.view.View;
           import android.view.WindowManager;
+          import android.widget.LinearLayout;
           import android.widget.TextView;
           import java.io.ByteArrayOutputStream;
           import java.io.InputStream;
@@ -151,16 +225,21 @@ jobs:
 
           public class LyricService extends NotificationListenerService {
               static class Line {
-                  final long time; final String text; volatile String fa, ai;
+                  final long time;
+                  final String text;
+                  volatile String ai;
                   Line(long time, String text) { this.time = time; this.text = text; }
               }
 
+              private static final int BATCH_SIZE = 15;
               private final Handler ui = new Handler(Looper.getMainLooper());
-              private final ExecutorService net = Executors.newFixedThreadPool(3);
+              private final ExecutorService net = Executors.newFixedThreadPool(2);
               private WindowManager wm;
-              private TextView button, box;
+              private TextView button, faView, enView, errView;
+              private LinearLayout box;
               private boolean open;
               private volatile String song = "";
+              private volatile int songToken = 0;
               private volatile List<Line> lines = new ArrayList<>();
               private volatile String note = "";
               private volatile String aiError = "";
@@ -168,7 +247,7 @@ jobs:
               private final Runnable tick = new Runnable() {
                   @Override public void run() {
                       try { update(); } catch (Exception ignored) { }
-                      ui.postDelayed(this, 300);
+                      ui.postDelayed(this, 250);
                   }
               };
 
@@ -208,110 +287,167 @@ jobs:
                   long now = p.getPosition();
                   if (p.getState() == PlaybackState.STATE_PLAYING)
                       now += (long) ((SystemClock.elapsedRealtime() - p.getLastPositionUpdateTime()) * p.getPlaybackSpeed());
+
                   Line current = null;
-                  for (Line l : lines) { if (l.time <= now) current = l; else break; }
-                  String text = note;
-                  if (current != null) text = (current.ai != null ? current.ai : current.fa == null ? "…" : current.fa) + "\n" + current.text
-                          + (current.ai == null && !aiError.isEmpty() ? "\n" + aiError : "");
-                  else if (text.isEmpty()) text = "♪";
-                  if (!text.contentEquals(box.getText())) box.setText(text);
+                  for (Line l : lines) {
+                      if (l.time <= now) current = l;
+                      else break;
+                  }
+
+                  String faText;
+                  String enText = "";
+                  if (current != null) {
+                      faText = current.ai != null ? ("\u200F" + current.ai) : "\u200Fدر حال ترجمه…";
+                      enText = "\u200E" + current.text;
+                  } else {
+                      faText = note.isEmpty() ? "♪" : ("\u200F" + note);
+                  }
+
+                  if (!faText.contentEquals(faView.getText())) faView.setText(faText);
+                  if (!enText.contentEquals(enView.getText())) {
+                      enView.setText(enText);
+                      enView.setVisibility(enText.isEmpty() ? View.GONE : View.VISIBLE);
+                  }
+                  if (!aiError.contentEquals(errView.getText())) {
+                      errView.setText(aiError.isEmpty() ? "" : "\u200F" + aiError);
+                      errView.setVisibility(aiError.isEmpty() ? View.GONE : View.VISIBLE);
+                  }
               }
 
               private void load(String id, String title, String artist, long duration) {
+                  final int token = ++songToken;
                   song = id;
                   aiError = "";
-                  List<Line> fresh = new ArrayList<>();
-                  lines = fresh;
+                  lines = new ArrayList<>();
                   note = "دنبال متن آهنگ…";
+
                   net.execute(() -> {
                       try {
                           JSONArray found = new JSONArray(get("https://lrclib.net/api/search?track_name="
                                   + enc(title) + "&artist_name=" + enc(artist)));
                           String lrc = null;
-                          double best = 4;
+                          double best = 6.0;
                           for (int i = 0; i < found.length(); i++) {
                               JSONObject o = found.getJSONObject(i);
                               double diff = duration > 0 ? Math.abs(o.optDouble("duration") - duration / 1000.0) : 0;
-                              if (!o.isNull("syncedLyrics") && diff < best) { best = diff; lrc = o.getString("syncedLyrics"); }
+                              if (!o.isNull("syncedLyrics") && diff < best) {
+                                  best = diff;
+                                  lrc = o.getString("syncedLyrics");
+                              }
                           }
-                          if (!id.equals(song)) return;
-                          if (lrc == null) { note = "متن این آهنگ پیدا نشد"; return; }
+                          if (token != songToken) return;
+                          if (lrc == null) { note = "متن هماهنگ‌شده‌ی این آهنگ پیدا نشد"; return; }
+
                           Pattern row = Pattern.compile("^\\[(\\d+):(\\d+(?:\\.\\d+)?)\\](.*)$");
                           List<Line> parsed = new ArrayList<>();
                           for (String s : lrc.split("\n")) {
                               Matcher m = row.matcher(s.trim());
-                              if (m.matches() && !m.group(3).trim().isEmpty())
-                                  parsed.add(new Line((long) ((Integer.parseInt(m.group(1)) * 60
-                                          + Double.parseDouble(m.group(2))) * 1000), m.group(3).trim()));
+                              if (m.matches() && !m.group(3).trim().isEmpty()) {
+                                  long ms = (long) ((Integer.parseInt(m.group(1)) * 60
+                                          + Double.parseDouble(m.group(2))) * 1000);
+                                  parsed.add(new Line(ms, m.group(3).trim()));
+                              }
                           }
-                          if (!id.equals(song)) return;
+                          if (token != songToken) return;
                           note = "";
                           lines = parsed;
-                          net.execute(() -> smart(id, title, artist, parsed));
-                          for (Line l : parsed) {
-                              net.execute(() -> {
-                                  if (!id.equals(song)) return;
-                                  try { l.fa = translate(l.text); } catch (Exception e) { l.fa = "(ترجمه نشد)"; }
-                              });
-                          }
+                          translateAllBatched(token, title, artist, parsed);
                       } catch (Exception e) {
-                          if (id.equals(song)) { note = "اتصال برقرار نشد؛ فیلترشکن رو چک کن و کادر رو ببند و باز کن"; }
+                          if (token == songToken) note = "اتصال به متن آهنگ برقرار نشد؛ فیلترشکن رو چک کن";
                       }
                   });
               }
 
-              private void smart(String id, String title, String artist, List<Line> all) {
-                  android.content.SharedPreferences s = getSharedPreferences("s", 0);
-                  String key = s.getString("key", "");
-                  if (key.isEmpty() || !id.equals(song)) return;
+              private void translateAllBatched(int token, String title, String artist, List<Line> all) {
+                  SharedPreferences s = getSharedPreferences("s", 0);
+                  String key = s.getString("key", "").trim();
+                  if (key.isEmpty()) {
+                      if (token == songToken) aiError = "کلید API وارد نشده (توی اپ وارد و ذخیره کن)";
+                      return;
+                  }
+                  String base = s.getString("url", "https://api.avalai.ir/v1").trim().replaceAll("/+$", "");
+                  String model = s.getString("model", "gpt-4o-mini").trim();
+
+                  for (int start = 0; start < all.size(); start += BATCH_SIZE) {
+                      if (token != songToken) return;
+                      int end = Math.min(start + BATCH_SIZE, all.size());
+                      boolean ok = translateBatch(token, base, model, key, title, artist, all, start, end);
+                      if (!ok && token == songToken) {
+                          translateBatch(token, base, model, key, title, artist, all, start, end);
+                      }
+                  }
+              }
+
+              private boolean translateBatch(int token, String base, String model, String key,
+                                             String title, String artist, List<Line> all, int start, int end) {
+                  HttpURLConnection h = null;
                   try {
-                      StringBuilder user = new StringBuilder("Song: " + title + " by " + artist + "\n");
-                      for (int i = 0; i < all.size(); i++) user.append(i + 1).append('|').append(all.get(i).text).append('\n');
-                      String system = "You translate song lyrics into colloquial Tehrani street Persian (محاوره‌ای و خیابونی), never formal or bookish. "
-                              + "Read the whole song first. Translate slang and idioms by meaning, keep the attitude and flow. "
-                              + "Do not censor or soften swearing or explicit language; match its strength. "
-                              + "Reply with exactly one line per input line, as number|translation, and nothing else.";
-                      JSONObject body = new JSONObject().put("model", s.getString("model", "gpt-4o-mini"))
+                      StringBuilder user = new StringBuilder();
+                      user.append("Song: ").append(title).append(" - ").append(artist).append('\n');
+                      for (int i = start; i < end; i++) {
+                          user.append(i + 1).append('|').append(all.get(i).text).append('\n');
+                      }
+
+                      String system = "You are a translator of English rap, hip-hop and pop lyrics into natural colloquial Tehrani street Persian (محاوره‌ای و خیابونی تهرانی).\n"
+                              + "Rules:\n"
+                              + "- Never use formal/bookish Persian or literal Google-Translate phrasing.\n"
+                              + "- Never censor, soften or euphemize profanity, sexual slang or insults. Match the exact raw street register.\n"
+                              + "- Translate idioms and slang by real meaning and attitude, keeping lines short and punchy.\n"
+                              + "- Examples:\n"
+                              + "  1|I don't give a fuck -> به تخمم هم نیست / اصلاً برام مهم نیست\n"
+                              + "  2|Stop acting like a bitch -> انقدر لاشی‌بازی درنیار / مثل ترسوها رفتار نکن\n"
+                              + "  3|She got that fire pussy -> کصش آتیشه\n"
+                              + "- Output MUST have exactly one line per input line, formatted as: number|persian_translation\n"
+                              + "- Output nothing else.";
+
+                      JSONObject body = new JSONObject()
+                              .put("model", model)
+                              .put("temperature", 0.5)
                               .put("messages", new JSONArray()
                                       .put(new JSONObject().put("role", "system").put("content", system))
                                       .put(new JSONObject().put("role", "user").put("content", user.toString())));
-                      String base = s.getString("url", "https://api.avalai.ir/v1").replaceAll("/+$", "");
-                      HttpURLConnection h = (HttpURLConnection) new URL(base + "/chat/completions").openConnection();
+
+                      h = (HttpURLConnection) new URL(base + "/chat/completions").openConnection();
                       h.setConnectTimeout(15000);
-                      h.setReadTimeout(90000);
+                      h.setReadTimeout(45000);
                       h.setDoOutput(true);
                       h.setRequestProperty("Authorization", "Bearer " + key);
                       h.setRequestProperty("Content-Type", "application/json");
                       h.getOutputStream().write(body.toString().getBytes("UTF-8"));
+
                       int code = h.getResponseCode();
-                      if (code != 200) { if (id.equals(song)) aiError = "(خطای مترجم هوشمند: " + code + ")"; return; }
+                      if (code != 200) {
+                          if (token == songToken) aiError = "خطای سرویس مترجم: " + code;
+                          return false;
+                      }
+
                       String out;
                       try (InputStream in = h.getInputStream()) {
                           ByteArrayOutputStream bytes = new ByteArrayOutputStream();
                           byte[] buf = new byte[4096];
                           for (int n; (n = in.read(buf)) > 0; ) bytes.write(buf, 0, n);
-                          out = new JSONObject(bytes.toString("UTF-8")).getJSONArray("choices")
-                                  .getJSONObject(0).getJSONObject("message").getString("content");
+                          out = new JSONObject(bytes.toString("UTF-8"))
+                                  .getJSONArray("choices").getJSONObject(0)
+                                  .getJSONObject("message").getString("content");
                       }
-                      Pattern row = Pattern.compile("^\\s*(\\d+)\\s*\\|(.*)$");
+
+                      Pattern row = Pattern.compile("^\\s*(\\d+)\\s*[|:\\-\\)]\\s*(.+?)\\s*$");
                       for (String line : out.split("\n")) {
                           Matcher m = row.matcher(line);
                           if (!m.matches()) continue;
-                          int i = Integer.parseInt(m.group(1)) - 1;
-                          if (i >= 0 && i < all.size()) all.get(i).ai = m.group(2).trim();
+                          int idx = Integer.parseInt(m.group(1)) - 1;
+                          if (idx >= start && idx < end) {
+                              all.get(idx).ai = m.group(2).trim();
+                          }
                       }
+                      if (token == songToken) aiError = "";
+                      return true;
                   } catch (Exception e) {
-                      if (id.equals(song)) aiError = "(مترجم هوشمند وصل نشد)";
+                      if (token == songToken) aiError = "مترجم هوشمند وصل نشد";
+                      return false;
+                  } finally {
+                      if (h != null) h.disconnect();
                   }
-              }
-
-              private String translate(String text) throws Exception {
-                  JSONArray parts = new JSONArray(get(
-                          "https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=fa&dt=t&q=" + enc(text)))
-                          .getJSONArray(0);
-                  StringBuilder out = new StringBuilder();
-                  for (int i = 0; i < parts.length(); i++) out.append(parts.getJSONArray(i).getString(0));
-                  return out.toString();
               }
 
               private static String enc(String s) throws Exception { return URLEncoder.encode(s, "UTF-8"); }
@@ -320,7 +456,7 @@ jobs:
                   HttpURLConnection h = (HttpURLConnection) new URL(url).openConnection();
                   h.setConnectTimeout(10000);
                   h.setReadTimeout(15000);
-                  h.setRequestProperty("User-Agent", "FarsiLyrics/1.0");
+                  h.setRequestProperty("User-Agent", "FarsiLyrics/2.0");
                   try (InputStream in = h.getInputStream()) {
                       ByteArrayOutputStream out = new ByteArrayOutputStream();
                       byte[] buf = new byte[4096];
@@ -331,15 +467,12 @@ jobs:
 
               private int dp(int v) { return (int) (v * getResources().getDisplayMetrics().density); }
 
-              private TextView view(int color, float size) {
+              private TextView text(float size, int color, int dir) {
                   TextView t = new TextView(this);
-                  GradientDrawable bg = new GradientDrawable();
-                  bg.setColor(color);
-                  bg.setCornerRadius(dp(24));
-                  t.setBackground(bg);
-                  t.setTextColor(0xFFF3ECFF);
+                  t.setTextColor(color);
                   t.setTextSize(size);
                   t.setGravity(Gravity.CENTER);
+                  t.setTextDirection(dir);
                   return t;
               }
 
@@ -353,21 +486,48 @@ jobs:
               }
 
               private void show() {
-                  button = view(0xFF534AB7, 16);
+                  button = text(16, 0xFFF3ECFF, View.TEXT_DIRECTION_ANY_RTL);
+                  GradientDrawable btnBg = new GradientDrawable();
+                  btnBg.setColor(0xFF534AB7);
+                  btnBg.setCornerRadius(dp(24));
+                  button.setBackground(btnBg);
                   button.setText("فا");
-                  box = view(0xEE26215C, 17);
-                  box.setPadding(dp(14), dp(10), dp(14), dp(10));
-                  box.setText("♪");
+
+                  box = new LinearLayout(this);
+                  box.setOrientation(LinearLayout.VERTICAL);
+                  box.setGravity(Gravity.CENTER);
+                  box.setPadding(dp(16), dp(12), dp(16), dp(12));
+                  GradientDrawable boxBg = new GradientDrawable();
+                  boxBg.setColor(0xEE1E1A42);
+                  boxBg.setCornerRadius(dp(20));
+                  box.setBackground(boxBg);
+
+                  faView = text(18, 0xFFFFFFFF, View.TEXT_DIRECTION_ANY_RTL);
+                  faView.setText("♪");
+                  enView = text(13, 0xCCCDC7F0, View.TEXT_DIRECTION_LTR);
+                  enView.setPadding(0, dp(4), 0, 0);
+                  enView.setVisibility(View.GONE);
+                  errView = text(12, 0xFFFFB4AB, View.TEXT_DIRECTION_ANY_RTL);
+                  errView.setPadding(0, dp(4), 0, 0);
+                  errView.setVisibility(View.GONE);
+
+                  box.addView(faView, new LinearLayout.LayoutParams(-1, -2));
+                  box.addView(enView, new LinearLayout.LayoutParams(-1, -2));
+                  box.addView(errView, new LinearLayout.LayoutParams(-1, -2));
                   box.setVisibility(open ? View.VISIBLE : View.GONE);
+
                   WindowManager.LayoutParams bp = params(dp(48), dp(48), Gravity.BOTTOM | Gravity.END, dp(180));
                   WindowManager.LayoutParams tp = params(WindowManager.LayoutParams.MATCH_PARENT,
                           WindowManager.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM, dp(80));
+
                   drag(button, bp, () -> {
                       open = !open;
+                      songToken++;
                       song = "";
                       box.setVisibility(open ? View.VISIBLE : View.GONE);
                   });
                   drag(box, tp, () -> { });
+
                   wm.addView(box, tp);
                   wm.addView(button, bp);
               }
